@@ -26,7 +26,7 @@ const scrollRow = (direction) => {
 };
 
   return (
-    <section id="menu" className="products">   
+    <section id="products" className="products">   
     <div className="menu-header">
       <h2 className="today-menu">Today's menu</h2>
 
