@@ -1,3 +1,5 @@
+import { Outlet } from 'react-router-dom';
+import SideBar from './SideBar';
 import './Dashboard.css';
 import { useNavigate } from 'react-router-dom';
 
@@ -12,6 +14,14 @@ export default function Dashboard() {
   return (
     <main style={{ padding: '2rem' }}>
       <section>
+        <div className='dashboard-layout' style={{display: 'flex'}}>
+          <SideBar />
+      <main className="dashboard-content" style={{ flex: 1 }}>
+        {/* Orders, Recipes, Inventory, etc. will render here */}
+        <Outlet />
+      </main>
+
+        </div>
         <div className='dash-title'>
           <h1>Dashboard</h1>
           <p>Welcome, owner. Products, orders, and revenue go here.</p>
