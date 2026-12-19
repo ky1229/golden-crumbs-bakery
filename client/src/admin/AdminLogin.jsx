@@ -23,7 +23,7 @@ export default function AdminLogin() {
       });
 
       let data = {};
-      try { data = await res.json(); } catch { /* the response wasn't JSON */ }
+      try { data = await res.json(); } catch {}
 
       if (!res.ok || data.error) {
         setError(data.error || 'Login failed. Please try again.');

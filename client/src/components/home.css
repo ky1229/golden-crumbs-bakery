@@ -9,7 +9,6 @@
   background: linear-gradient(120deg, var(--cream) 0%, var(--blush) 100%);
 }
 
-/* the photo lives on the right and fades into the background on its left edge */
 .home::before {
   content: '';
   position: absolute;
@@ -20,7 +19,6 @@
   mask-image: linear-gradient(to right, transparent 0%, #000 38%);
 }
 
-/* lift the content above the photo layer */
 .home > * { position: relative; z-index: 1; }
 
 .home > .hero-image {
