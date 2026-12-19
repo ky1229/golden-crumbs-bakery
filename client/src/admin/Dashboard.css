@@ -1,0 +1,22 @@
+.dash-title h1{
+    font-size: 2rem;
+    color: var(--cream);
+    background-color: var(--ink);
+    padding: 2rem;
+    border-radius: 25px;
+}
+
+.btn-logout{
+    display:flex;
+    font-size: 1rem;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--red);
+    color: var(--cream);
+
+    padding: 5px;
+    margin:1.5rem;
+
+    border-radius: 10px;
+    border: none;
+    border-style: solid;
+}

@@ -1,0 +1,69 @@
+.products {
+  min-height: 80vh;
+  padding: 5rem 2rem 4rem;
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.today-menu {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  align-self: center;
+  text-align: center;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+}
+.menu-header .today-menu { margin: 0; max-width: none; }  
+
+.scroll-controls { display: flex; gap: 0.5rem; }
+.scroll-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cream);
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.scroll-btn:hover { background: var(--cream); color: var(--brown); }
+
+.products-grid {
+  display: flex;                    
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0.5rem 2rem;        
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;     
+}
+.products-grid::-webkit-scrollbar { display: none; }
+
+.products-grid > .product-card {
+  flex: 0 0 260px;                  
+  scroll-snap-align: start;
+}

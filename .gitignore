@@ -1,0 +1,16 @@
+# dependencies and build output
+client/node_modules/
+client/dist/
+
+# the owner's uploaded photos (keep the folder, not the files)
+uploads/*
+!uploads/.gitkeep
+
+# local secrets and config
+.env
+*.local.php
+
+# editor and OS files
+.vscode/
+Thumbs.db
+.DS_Store

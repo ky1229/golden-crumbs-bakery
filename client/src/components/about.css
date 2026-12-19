@@ -1,0 +1,42 @@
+.about {
+  position: relative;
+  overflow: hidden;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 2rem 3rem;
+  color: var(--ink);
+  background: linear-gradient(120deg, var(--cream) 0%, var(--blush) 100%);
+
+  font-family: 'Playfair Display', Georgia, serif;
+  box-shadow: var(--brown);
+}
+.about-us{
+    text-align: center;
+    color: var(--ink);
+    font-size: 4rem;
+}
+
+.parag{
+    color: var(--cream);
+    background-color: var(--brown);
+    padding: 4rem;
+    margin: 10px;
+    border-radius: 25px;
+    border-style: solid;
+    border-color: #ffffff;
+    font-size: 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    letter-spacing: 0.1em;
+    word-spacing: 0.1em;
+}
+
+.golden{
+    cursor: pointer;
+}
+
+.golden:hover{
+    text-transform: capitalize;
+    color: rgb(187, 92, 92);
+}
