@@ -1,16 +1,25 @@
 import './SideBar.css';
 import { NavLink } from 'react-router-dom';
 
+const links =[
+  {to: 'admin/dashboard', label: 'Overview', end: true},
+  {to: 'admin/dashboard/orders', label: 'Orders'},
+  {to: 'admin/dashboard/recipes', label: 'Recipes'},
+  {to: 'admin/dashboard/products-pricing', label: 'Products & Pricing'},
+  {to: 'admin/dashboard/inventory', label: 'Inventory'},
+  {to: 'admin/dashboard/calendar', label: 'Calendar'},
+];
+
 export default function SideBar() {
   return (
-    <section className="sidebar w-56 min-h-sreen p-5">
-      <nav className="navbar">
-        <NavLink to="/admin/dashboard/orders" className="sectionNavBar">Orders</NavLink>
-        <NavLink to="/admin/dashboard/recipes" className="sectionNavBar">Recipes</NavLink>
-        <NavLink to="/admin/dashboard/products-pricing" className="sectionNavBar">Products & Pricing</NavLink>
-        <NavLink to="/admin/dashboard/inventory" className="sectionNavBar">Inventory</NavLink>
-        <NavLink to="/admin/dashboard/calendar" className="sectionNavBar">Calendar</NavLink>
+    <aside className='sidebar'>
+      <nav className='navbar' aria-label="Admin">
+        {links.map((l)=>(
+          <NavLink key={l.to} to={l.to} end={l.end} className="sectionNavBar">
+            {l.label}
+          </NavLink>
+        ))}
       </nav>
-    </section>
+    </aside>
   );
 }
