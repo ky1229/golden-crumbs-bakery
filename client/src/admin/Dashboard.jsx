@@ -14,17 +14,19 @@ export default function Dashboard() {
   return (
     <main style={{ padding: '2rem' }}>
       <section>
+        
+          <header className='dash-title'>
+            <div className='dash-title'>
+              <h1>Dashboard</h1>
+              <p>Welcome, owner. Products, orders, and revenue go here.</p>
+            </div>
+          </header>
+        
         <div className='dashboard-layout' style={{display: 'flex'}}>
           <SideBar />
-      <main className="dashboard-content" style={{ flex: 1 }}>
-        {/* Orders, Recipes, Inventory, etc. will render here */}
-        <Outlet />
-      </main>
-
-        </div>
-        <div className='dash-title'>
-          <h1>Dashboard</h1>
-          <p>Welcome, owner. Products, orders, and revenue go here.</p>
+            <main className="dashboard-content" style={{ flex: 1 }}>
+              <Outlet />
+            </main>
         </div>
         
         <div>

@@ -1,17 +1,16 @@
 .sidebar{
-    text-align: center;
-    display:flex;
-    position:absolute;
-    margin-top: 10em;
+    width: 220px;
+    min-height: 100vh;
+    padding: 20px;
 }
 
 .navbar{
     display: flex;
-    background-color: var(--ink);
+    flex-direction: column;
 }
 
 .sectionNavBar{
-    font-family: Arial, Helvetica, sans-serif;
+    display: block;
     text-decoration: none;
-    color: var(--cream);
+    color: var(--ink);
 }
