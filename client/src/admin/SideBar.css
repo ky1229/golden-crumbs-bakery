@@ -1,0 +1,17 @@
+.sidebar{
+    text-align: center;
+    display:flex;
+    position:absolute;
+    margin-top: 10em;
+}
+
+.navbar{
+    display: flex;
+    background-color: var(--ink);
+}
+
+.sectionNavBar{
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    color: var(--cream);
+}
