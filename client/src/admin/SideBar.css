@@ -1,16 +1,30 @@
 .sidebar{
-    width: 220px;
-    min-height: 100vh;
-    padding: 20px;
+    padding: 1.25rem 1rem;
+    background-color: var(--ink);
+    border-right: 1px soid rgba(0, 0, 0, 0.08);
 }
 
 .navbar{
     display: flex;
     flex-direction: column;
+    gap: 0.25rem;
 }
 
 .sectionNavBar{
     display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
     text-decoration: none;
-    color: var(--ink);
+    color: var(--cream);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sectionNavBar:hover{
+    background-color: rgba(74, 44, 26, 0.1);
+}
+
+.sectionNavBar.active{
+    background-color: var(--brown);
+    color: var(--cream);
+    font-weight:600;
 }
