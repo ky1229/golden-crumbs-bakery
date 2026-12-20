@@ -28,7 +28,7 @@ export default function Dashboard() {
               <Outlet />
             </main>
         </div>
-        
+
         <div>
           <h2>Bakery Operations</h2>
           **sidebar with orders, recipes, products & pricing, inventory, calendar,

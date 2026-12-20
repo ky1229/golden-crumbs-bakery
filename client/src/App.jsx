@@ -13,7 +13,7 @@ export default function App() {
       <Route path="/" element={<Site />} />
       <Route path="/admin/login" element={<AdminLogin />} />
 
-      <Route path="/admin" element={<Navigate to="/admindashboard" replace />} />
+      <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
       <Route
         path="/admin/dahboard"
         element={
@@ -28,7 +28,9 @@ export default function App() {
         <Route path="products-pricing" elements={<Placeholder title="Products & Pricing"/>} />
         <Route path="inventory" elements={<Placeholder title="Inventory"/>} />
         <Route path="calendar" elements={<Placeholder title="Calendar"/>} />
+
       </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
