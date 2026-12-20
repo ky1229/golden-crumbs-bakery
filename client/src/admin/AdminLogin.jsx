@@ -29,7 +29,7 @@ export default function AdminLogin() {
         setError(data.error || 'Login failed. Please try again.');
         return;
       }
-      navigate('/admin');
+      navigate('/admin/dashboard');
     } catch {
       setError('Could not reach the server. Is Apache running?');
     } finally {

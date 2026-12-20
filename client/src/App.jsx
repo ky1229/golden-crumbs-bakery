@@ -1,12 +1,16 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Placeholder from './admin/Placeholder';
 import Overview from './admin/Overview';
 import Site from './Site';
 import AdminLogin from './admin/AdminLogin';
 import RequireAdmin from './admin/RequireAdmin';
-import Dashboard from './admin/Dashboard';
+import Dashboard from './admin/dashboard';
 import './App.css';
 
+function NotFound(){
+  const{ pathname } = useLocation();
+  return<p style={{padding: '2rem'}}>NO page matches <code>{pathname}</code></p>
+}
 export default function App() {
   return (
     <Routes>
@@ -14,23 +18,24 @@ export default function App() {
       <Route path="/admin/login" element={<AdminLogin />} />
 
       <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
-      <Route
-        path="/admin/dahboard"
-        element={
-          <RequireAdmin>
-            <Dashboard />
-          </RequireAdmin>
-        }>
 
-        <Route index  element={<Overview />} />
-        <Route path="orders" elements={<Placeholder title="Orders"/>} />
-        <Route path="recipes" elements={<Placeholder title="Recipes"/>} />
-        <Route path="products-pricing" elements={<Placeholder title="Products & Pricing"/>} />
-        <Route path="inventory" elements={<Placeholder title="Inventory"/>} />
-        <Route path="calendar" elements={<Placeholder title="Calendar"/>} />
+<Route
+  path="/admin/dashboard"
+  element={
+    <RequireAdmin>
+      <Dashboard />
+    </RequireAdmin>
+  }
+>
+  <Route index element={<Overview />} />
+  <Route path="orders" element={<Placeholder title="Orders" />} />
+  <Route path="recipes" element={<Placeholder title="Recipes" />} />
+  <Route path="products-pricing" element={<Placeholder title="Products & Pricing" />} />
+  <Route path="inventory" element={<Placeholder title="Inventory" />} />
+  <Route path="calendar" element={<Placeholder title="Calendar" />} />
+</Route>
 
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
