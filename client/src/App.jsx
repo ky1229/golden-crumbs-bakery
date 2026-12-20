@@ -1,10 +1,10 @@
-import { Routes, Route } from 'react-router-dom';
-import Placeholder from './adminPlaceholder';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Placeholder from './admin/Placeholder';
 import Overview from './admin/Overview';
 import Site from './Site';
 import AdminLogin from './admin/AdminLogin';
 import RequireAdmin from './admin/RequireAdmin';
-import Dashboard from './admin/dashboard';
+import Dashboard from './admin/Dashboard';
 import './App.css';
 
 export default function App() {
