@@ -27,7 +27,8 @@
 }
 
 .sectionNavBar:hover{
-    background-color: rgba(74, 44, 26, 0.1);
+    background-color: var(--brown);
+    color: var(--cream);
 }
 
 .sectionNavBar.active{
