@@ -6,6 +6,11 @@
     border-radius: 20px;
 }
 
+.sidebar h2{
+    color: var(--cream);
+    text-decoration: underline;
+}
+
 .navbar{
     display: flex;
     flex-direction: column;

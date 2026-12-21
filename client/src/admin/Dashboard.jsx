@@ -30,8 +30,6 @@ export default function Dashboard() {
         </div>
 
         <div>
-          <h2>Bakery Operations</h2>
-          **sidebar with orders, recipes, products & pricing, inventory, calendar,
           <h2>Business</h2>
           **customers, finance, pickup
           <h2>settings</h2>
