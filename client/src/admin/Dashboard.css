@@ -22,3 +22,10 @@
     padding: 2rem;
     min-width: 0;
 }
+
+.dash-title{
+    color: var(--cream);
+    background-color: var(--ink);
+    padding: 5px;
+    border-radius: 20px;
+}
