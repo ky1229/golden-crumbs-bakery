@@ -2,6 +2,8 @@
     padding: 1.25rem 1rem;
     background-color: var(--ink);
     border-right: 1px soid rgba(0, 0, 0, 0.08);
+    margin-top: 1rem;
+    border-radius: 20px;
 }
 
 .navbar{
