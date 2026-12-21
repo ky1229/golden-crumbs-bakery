@@ -11,10 +11,17 @@ const links =[
 ];
 
 const businessLinks = [
-  {to: 'admin/dashboard', label: 'Customers'},
-  {to: 'admin/dashboard/orders', label: 'Finance'},
-  {to: 'admin/dashboard/recipes', label: 'Pick Up'},
+  {to: 'admin/dashboard/customers', label: 'Customers'},
+  {to: 'admin/dashboard/finance', label: 'Finance'},
+  {to: 'admin/dashboard/pickup', label: 'Pick Up'},
 ];
+
+const settingLinks = [
+  {to: 'admin/dashboard/revenue', label: 'Revunue'},
+  {to: 'admin/dashboard/weekly', label: 'Weekly'},
+  {to: 'admin/dashboard/monthly', label: 'Monthly'},
+  {to: 'admin/dashboard/yearly', label: 'Yearly'},
+]
 
 export default function SideBar() {
   return (
@@ -26,13 +33,20 @@ export default function SideBar() {
             {l.label}
           </NavLink>
         ))}
+
         <h2> Business </h2>
         {businessLinks.map((bl)=> (
           <NavLink key={bl.to} to={bl.to} end={bl.end} className="sectionNavBar">
             {bl.label}
           </NavLink>
         ))}
+
         <h2> Settings </h2>
+        {settingLinks.map((sl)=> (
+          <NavLink key={sl.to} to={sl.to} end={sl.end} className="sectionNavBar">
+            {sl.label}
+          </NavLink>
+        ))}
         <h2> Todays Best Sale</h2>
       </nav>
     </aside>
