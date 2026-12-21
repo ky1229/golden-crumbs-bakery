@@ -29,3 +29,11 @@
     padding: 5px;
     border-radius: 20px;
 }
+
+.btn-logout{
+    color:white;
+    background-color: red;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+}

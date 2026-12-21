@@ -52,10 +52,8 @@ export default function Dashboard() {
         <div>
           **inventory alerts
         </div>
-
-          <button onClick={logout} className='btn-logout'>Log out</button>
+      <button onClick={logout} className='btn-logout'>Log out</button>
         
-      
       </section>
     </main>
   );

@@ -17,7 +17,7 @@ const businessLinks = [
 ];
 
 const settingLinks = [
-  {to: 'admin/dashboard/revenue', label: 'Revunue'},
+  {to: 'admin/dashboard/revenue', label: 'Revenue'},
   {to: 'admin/dashboard/weekly', label: 'Weekly'},
   {to: 'admin/dashboard/monthly', label: 'Monthly'},
   {to: 'admin/dashboard/yearly', label: 'Yearly'},
@@ -47,7 +47,6 @@ export default function SideBar() {
             {sl.label}
           </NavLink>
         ))}
-        <h2> Todays Best Sale</h2>
       </nav>
     </aside>
   );
