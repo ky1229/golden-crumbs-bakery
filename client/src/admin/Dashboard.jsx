@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import SideBar from './SideBar';
+import Overview from "./Overview";
 import './Dashboard.css';
 import { useNavigate } from 'react-router-dom';
 
@@ -29,6 +30,7 @@ export default function Dashboard() {
             </main>
         </div>
 
+        <Overview />
         <div>
           <h2>Business</h2>
           **customers, finance, pickup
