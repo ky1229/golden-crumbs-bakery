@@ -33,6 +33,11 @@ export default function App() {
   <Route path="products-pricing" element={<Placeholder title="Products & Pricing" />} />
   <Route path="inventory" element={<Placeholder title="Inventory" />} />
   <Route path="calendar" element={<Placeholder title="Calendar" />} />
+
+  <Route path="customer" element={<Placeholder title="Customer" />} />
+  <Route path="finance" element={<Placeholder title="Finance" />} />
+  <Route path="pickup" element={<Placeholder title="Pick Up" />} />
+  
 </Route>
 
       <Route path="*" element={<NotFound />} />
