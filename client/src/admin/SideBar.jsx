@@ -45,9 +45,11 @@ export default function SideBar() {
         {settingLinks.map((sl)=> (
           <NavLink key={sl.to} to={sl.to} end={sl.end} className="sectionNavBar">
             {sl.label}
+            
           </NavLink>
         ))}
       </nav>
     </aside>
+
   );
 }

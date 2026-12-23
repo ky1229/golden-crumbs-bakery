@@ -3,7 +3,7 @@
     background-color: var(--ink);
     border-right: 1px soid rgba(0, 0, 0, 0.08);
     margin-top: 1rem;
-    border-radius: 20px;
+    border-radius: 5px;
 }
 
 .sidebar h2{
