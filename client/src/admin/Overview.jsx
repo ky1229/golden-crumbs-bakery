@@ -3,7 +3,7 @@ import "./Overview.css";
 
 const API_URL = "http://localhost/bakery/api/admin/dashboard.php";
 
-const peso = (n) => "P" + n.toLocaleString("en-PH");
+const peso = (n) => "₱" + n.toLocaleString("en-PH");
 
 export default function Overview() {
     const [data,setData] = useState(null);
