@@ -37,3 +37,16 @@
     padding: 5px;
     border-radius: 5px;
 }
+
+.dashboard-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: #f3e7dc;
+}
+.dashboard-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.dashboard-content { flex: 1; min-width: 0; }

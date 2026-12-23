@@ -1,8 +1,6 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import SideBar from './SideBar';
-import Overview from "./Overview";
 import './Dashboard.css';
-import { useNavigate } from 'react-router-dom';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -13,50 +11,20 @@ export default function Dashboard() {
   };
 
   return (
-    <main style={{ padding: '2rem' }}>
-      <section>
-        
-          <header className='dash-title'>
-            <div className='dash-title'>
-              <h1>Dashboard</h1>
-              <p>Welcome, owner. Products, orders, and revenue go here.</p>
-            </div>
-          </header>
-        
-        <div className='dashboard-layout' style={{display: 'flex'}}>
-          <SideBar />
-            <main className="dashboard-content" style={{ flex: 1 }}>
-              <Outlet />
-            </main>
-        </div>
+    <main className='dashboard-page'>
+      <header className='dash-title'>
+        <h1>Dashboard</h1>
+        <p>Welcome, owner. Here's your bakery today.</p>
+      </header>
 
-        <Overview />
-        <div>
-          <h2>Business</h2>
-          **customers, finance, pickup
-          <h2>settings</h2>
-          
+      <div className='dashboard-layout'>
+        <SideBar />
+        <div className='dashboard-content'>
+          <Outlet />
         </div>
+      </div>
 
-        <div>
-          **revenue daily,weekly,monthly, yearly
-        </div>
-
-        <div className='best-sale'>
-          <h2>Todays Best Sale</h2>
-          ** analytics calendar with options of day,week,month, and yearly best sale(sales trend) with downloadable csv
-        </div>
-
-        <div>
-          **section for reserves products with names of the customer
-        </div>
-
-        <div>
-          **inventory alerts
-        </div>
       <button onClick={logout} className='btn-logout'>Log out</button>
-        
-      </section>
     </main>
   );
 }

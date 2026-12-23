@@ -1,13 +1,13 @@
-import { useEffect, useSate, useState } from "react";
+import { useEffect, useState } from "react";
 import "./Overview.css";
 
-const API_URL = "http://localhoast/bakery/api/dashboard.php";
+const API_URL = "http://localhost/bakery/api/admin/dashboard.php";
 
-const peso = (n) => "P" + n.toLocalString("en-PH");
+const peso = (n) => "P" + n.toLocaleString("en-PH");
 
 export default function Overview() {
-    const [data,seData] = useState(null);
-    const [error, setError] = useSate("");
+    const [data,setData] = useState(null);
+    const [error, setError] = useState("");
     const [period,setPeriod] = useState("Day");
 
     useEffect(() => {
