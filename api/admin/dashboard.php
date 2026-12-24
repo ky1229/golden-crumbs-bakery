@@ -15,17 +15,20 @@ $periods = [
     'Month' => "DATE_FORMAT(paid_at, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')",
     'Year'  => 'YEAR(paid_at) = YEAR(CURDATE())',
 ];
+
 $revenue = [];
 foreach ($periods as $name => $where) {
     $revenue[$name] = (float) $db->query(
-        "SELECT COALESCE(SUM(total), 0) FROM orders WHERE status = 'paid' AND $where"
+        "SELECT COALESCE(SUM(total), 0) FROM orders WHERE status <> 'cancelled' AND $where"
     )->fetchColumn();
 }
 
 $best = $db->query(
-    "SELECT p.name, SUM(o.quantity) AS sold, SUM(o.total) AS total
-     FROM orders o JOIN products p ON p.id = o.product_id
-     WHERE o.status = 'paid' AND DATE(o.paid_at) = CURDATE()
+    "SELECT p.name, SUM(oi.qty) AS sold, SUM(oi.qty * oi.unit_price) AS total
+     FROM orders o 
+     JOIN order_items oi ON oi.order_id = o.id
+     JOIN products p ON p.id = oi.product_id
+     WHERE o.status <> 'cancelled' AND DATE(o.paid_at) = CURDATE()
      GROUP BY p.id, p.name ORDER BY sold DESC LIMIT 1"
 )->fetch();
 if ($best) {
@@ -34,13 +37,20 @@ if ($best) {
 }
 
 $reservations = $db->query(
-    "SELECT o.id, o.customer_name AS customer, p.name AS item, o.quantity AS qty,
-            DATE_FORMAT(o.pickup_at, '%b %e, %l:%i %p') AS pickup
-     FROM orders o JOIN products p ON p.id = o.product_id
-     WHERE o.status = 'reserved' ORDER BY o.pickup_at"
+    "SELECT o.id, o.customer_name AS customer, 
+    GROUP_CONCAT(CONCAT(p.name, ' x', oi.qty) SEPARATOR ' ,' AS item,
+    
+    SUM(oi.qty) AS qty,
+    DATE_FORMAT(o.pickup_at, '%b %e, %1:%i %p') AS pickup
+
+    FROM orders o 
+    JOIN order_items oi ON oi.order_id = o.id
+    JOIN products p ON p.id = oi.product_id
+    WHERE o.status = IN ('pending' , 'ready')
+    GROUP BY o.id ORDER BY o.pickup_at"
 )->fetchAll();
 
-$stock = $db->query('SELECT id, name, stock AS `left` FROM products ORDER BY stock')->fetchAll();
+$stock = $db->query('SELECT id, name, stock AS `left` FROM products WHERE is_active = 1 ORDER BY stock')->fetchAll();
 foreach ($stock as &$row) {
     $row['left'] = (int) $row['left'];
 }
