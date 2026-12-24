@@ -7,7 +7,7 @@ const peso = (n) =>"₱" + Number(n).toLocaleString("en-PH");
 export default function Order(){
     const [order, setOrders] = useState(null);
     const [error, setError] = useState("");
-    const [filter, setFilter] = useState("reserved");
+    const [filter, setFilter] = useState("pending");
 
     const request = async (options) => {
         try {
@@ -24,12 +24,23 @@ export default function Order(){
         request();
     }, []);
 
-    const update = (id, status) =>
+    const update = (id, status, amount) =>
         request({
             method: "POST",
             headers: {"Content-Type" : "applicatoin/json"},
-            body: JSON.stringify({id, status}),
+            body: JSON.stringify({id, status, amount}),
         });
+    
+    const pay = (o) => {
+        const input = window.prompt(`Total is ${peso(o.total)}. Amount received:`);
+        if (input === null) return;
+        const amount = NUmber(input);
+        if(!(amount >= Number(o.total))){
+            window.alert("The amount must be a number that covers the total.");
+            return;
+        }
+        update(o.id, "paid", amount);
+    }
 
         if(error) return <p> Could not load orders: {error}</p>;
         if(!orders) return <p>Loading...</p>;
@@ -47,6 +58,7 @@ export default function Order(){
                             </button>
                         ))}
                     </div>
+
                     {shown.length === 0 ? (
                         <p>No {filter} orders.</p>
                     ) : (
@@ -55,25 +67,31 @@ export default function Order(){
                                 <thead>
                                     <tr><th>Customer</th><th>Item</th><th>Qty</th><th>Total</th><th>Pickup</th><th></th></tr>
                                 </thead>
-                                <tbody>
-                                    {shown.amp((o) => (
+                                    <tbody>
+                                        {shown.map((o) => (
                                         <tr key={o.id}>
-                                            <td> {o.customer}</td>
-                                            <td> {o.item}</td>
-                                            <td> {o.qty}</td>
+                                            <td>{o.customer}<br />{o.contact}</td>
+                                            <td>{o.item}</td>
                                             <td>{peso(o.total)}</td>
+                                            <td>{o.paid_at ? `Paid, change ${peso(o.change_given)}` : "Unpaid"}</td>
                                             <td>{o.pickup}</td>
                                             <td>
-                                                {o.status === "reserved" && (
+                                            {o.status === "pending" && (
+                                                <button onClick={() => update(o.id, "ready")}>Ready</button>
+                                            )}
+                                            {["pending", "ready"].includes(o.status) && !o.paid_at && (
                                                 <>
-                                                  <button onClick={() => update(o.id, "paid")}>Mark paid</button>{" "}
-                                                  <button onClick={() => update(o.id, "cancelled")}>Cancel</button>
+                                                <button onClick={() => pay(o)}>Take payment</button>
+                                                <button onClick={() => update(o.id, "cancelled")}>Cancel</button>
                                                 </>
-                                                )}
+                                            )}
+                                            {o.status === "ready" && o.paid_at && (
+                                                <button onClick={() => update(o.id, "completed")}>Complete</button>
+                                            )}
                                             </td>
-                                        </tr>  
-                                    ))}
-                                </tbody>
+                                        </tr>
+                                        ))}
+                                    </tbody>
                             </table>
                         </div>
                     )}
