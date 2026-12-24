@@ -34,7 +34,7 @@ export default function Order(){
     const pay = (o) => {
         const input = window.prompt(`Total is ${peso(o.total)}. Amount received:`);
         if (input === null) return;
-        const amount = NUmber(input);
+        const amount = Number(input);
         if(!(amount >= Number(o.total))){
             window.alert("The amount must be a number that covers the total.");
             return;
