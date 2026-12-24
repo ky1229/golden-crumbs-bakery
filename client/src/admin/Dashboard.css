@@ -30,6 +30,11 @@
     border-radius: 20px;
 }
 
+.dash-title h1,
+.dash-title p {
+    padding-left: 20px;
+}
+
 .btn-logout{
     color:white;
     background-color: red;
